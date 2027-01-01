@@ -18,6 +18,8 @@ interface TextItem {
   /** Size relative to the block's base size */
   scale: number;
   color: Paint;
+  /** Shrink the text rather than break this item onto a second line */
+  oneLine?: boolean;
 }
 
 interface Box {
@@ -84,17 +86,20 @@ function layout(ctx: Ctx, items: TextItem[], box: Box, { maxSize, family }: Bloc
   for (; filled.length; size *= 0.95) {
     rows = [];
     height = 0;
+    let broken = false;
     filled.forEach((item, n) => {
       const s = size * item.scale;
       const font = `${item.weight} ${s}px ${family}`;
       ctx.font = font;
       if (n) height += size * 0.28;
-      for (const text of wrap(ctx, item.text, box.w)) {
+      const lines = wrap(ctx, item.text, box.w);
+      if (item.oneLine && lines.length > 1) broken = true;
+      for (const text of lines) {
         rows.push({ text, font, color: item.color, baseline: height + s * 1.05 });
         height += s * 1.42;
       }
     });
-    if (height <= box.h || size < 12) break;
+    if ((height <= box.h && !broken) || size < 12) break;
   }
   return { rows, height, size };
 }
@@ -233,7 +238,7 @@ export function drawLabel(canvas: HTMLCanvasElement, data: LabelData, logo: HTML
   const footerY = m + H - edge - footerH;
   const areaY = header.y + header.h + 150 * f;
   const gap = 90 * f;
-  const senderW = w * 0.44;
+  const senderW = (w - gap) / 2; // both columns are the same width
   const receiverX = x + senderW + gap;
   const tagH = 72 * f;
   const textTop = tagH / 2 + 36 * f;
@@ -242,7 +247,7 @@ export function drawLabel(canvas: HTMLCanvasElement, data: LabelData, logo: HTML
 
   const item = (key: TextField, weight: number, scale: number, prefix = ""): TextItem => {
     const text = key.endsWith("Tel") ? formatPhones(data[key]) : data[key].trim();
-    return { text: text && prefix + text, weight, scale, color: INK };
+    return { text: text && prefix + text, weight, scale, color: INK, oneLine: key.endsWith("Tel") };
   };
   // Sender and receiver share one style, so matching lines look the same
   const details = (who: "sender" | "receiver") => [
