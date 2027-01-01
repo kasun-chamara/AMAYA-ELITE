@@ -1,4 +1,4 @@
-import { TONES, type LabelData, type TextField } from "./label-data";
+import { formatPhones, TONES, type LabelData, type TextField } from "./label-data";
 
 /** Drawing units are 1/10 mm, so an A4 landscape sheet is 2970 x 2100 */
 const SHEET_W = 2970;
@@ -241,7 +241,7 @@ export function drawLabel(canvas: HTMLCanvasElement, data: LabelData, logo: HTML
   const textScale = f ** 0.75; // text shrinks less than the label, so Size 3 stays readable
 
   const item = (key: TextField, weight: number, scale: number, prefix = ""): TextItem => {
-    const text = data[key].trim();
+    const text = key.endsWith("Tel") ? formatPhones(data[key]) : data[key].trim();
     return { text: text && prefix + text, weight, scale, color: INK };
   };
   // Sender and receiver share one style, so matching lines look the same

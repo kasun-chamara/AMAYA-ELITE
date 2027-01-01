@@ -53,6 +53,15 @@ export const DEFAULTS: LabelData = {
   tone: "noir",
 };
 
+/** "0711111111|0722222222" as shown to people, skipping empty boxes */
+export function formatPhones(value: string) {
+  return value
+    .split("|")
+    .map((number) => number.trim())
+    .filter(Boolean)
+    .join(" | ");
+}
+
 export const EMPTY_RECEIVER = {
   receiverName: "",
   receiverAddress: "",
@@ -80,7 +89,7 @@ export function loadLabel(): LabelData {
       }
     }
     if (!data.biz.trim()) data.biz = DEFAULTS.biz;
-    if (!data.senderTel.trim()) data.senderTel = DEFAULTS.senderTel;
+    if (!formatPhones(data.senderTel)) data.senderTel = DEFAULTS.senderTel;
   } catch {
     // Storage blocked or corrupt: start from the defaults
   }

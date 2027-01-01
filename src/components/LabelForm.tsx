@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
-import type { LabelData, TextField } from "@/lib/label-data";
+import { formatPhones, type LabelData, type TextField } from "@/lib/label-data";
 import Field from "./Field";
+import PhoneField from "./PhoneField";
 import { ActionButton, TextButton } from "./ui";
 
 interface LabelFormProps {
@@ -23,7 +24,7 @@ export default function LabelForm({ data, onChange, onSubmit, onNewParcel, onUnd
   const [mineOpen, setMineOpen] = useState(() => !(data.biz && data.senderName && data.senderAddress));
 
   const missing = REQUIRED.filter((key) => !data[key].trim());
-  const summary = [data.biz, data.senderName, data.senderTel].map((t) => t.trim()).filter(Boolean).join(", ");
+  const summary = [data.biz, data.senderName, formatPhones(data.senderTel)].map((t) => t.trim()).filter(Boolean).join(", ");
 
   const bind = (key: TextField) => ({
     id: key,
@@ -78,7 +79,7 @@ export default function LabelForm({ data, onChange, onSubmit, onNewParcel, onUnd
           </div>
           <Field {...bind("receiverName")} label="නම" placeholder="ලබන කෙනාගේ නම" />
           <Field {...bind("receiverAddress")} label="ලිපිනය" rows={3} placeholder="ගෙදර අංකය, පාර, නගරය" />
-          <Field {...bind("receiverTel")} label="දුරකථන අංකය (දෙකක් වුණත් පුළුවන්)" type="tel" placeholder="0710000000 | 0710000000" />
+          <PhoneField {...bind("receiverTel")} label="දුරකථන අංකය" />
           <Field {...bind("receiverExtra")} label="තව විස්තර (ඕන නම් විතරක්)" rows={2} placeholder="උදා: COD Rs. 3,500" />
         </section>
 
@@ -96,7 +97,7 @@ export default function LabelForm({ data, onChange, onSubmit, onNewParcel, onUnd
           <Field {...bind("biz")} label="Business නම" placeholder="ලේබලේ උඩ දකුණු පැත්තට" />
           <Field {...bind("senderName")} label="යවන කෙනාගේ නම" />
           <Field {...bind("senderAddress")} label="යවන ලිපිනය" rows={3} />
-          <Field {...bind("senderTel")} label="යවන කෙනාගේ දුරකථන අංකය (දෙකක් වුණත් පුළුවන්)" type="tel" placeholder="0710000000 | 0710000000" />
+          <PhoneField {...bind("senderTel")} label="යවන කෙනාගේ දුරකථන අංකය" />
           <Field
             {...bind("senderExtra")}
             label="තව විස්තර (ඕන නම් විතරක්)"
