@@ -103,6 +103,25 @@ export function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
+/**
+ * Saves the file. Phones often ignore a download link, so where possible they get
+ * the share sheet (Save image, Save to Files, WhatsApp). False if the person closed it.
+ */
+export async function saveFile(blob: Blob, name: string): Promise<boolean> {
+  const files = [new File([blob], name, { type: blob.type })];
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files })) {
+    try {
+      await navigator.share({ files });
+      return true;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return false;
+      // Sharing was refused, so try an ordinary download
+    }
+  }
+  download(blob, name);
+  return true;
+}
+
 export async function printSheet(canvas: HTMLCanvasElement) {
   document.getElementById("print-sheet")?.remove();
   const image = new Image();

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { drawLabel } from "@/lib/draw-label";
-import { download, fileName, loadAssets, printSheet, renderSheet, toBlob, toPdf } from "@/lib/export-label";
+import { fileName, loadAssets, renderSheet, saveFile, toBlob, toPdf } from "@/lib/export-label";
 import { MARGIN_MAX, MARGIN_MIN, SIZES, TONES, type LabelData, type Tone } from "@/lib/label-data";
 import { ActionButton, TextButton } from "./ui";
 
@@ -45,19 +45,14 @@ export default function LabelPreview({ data, onChange, onBack, onNewParcel }: La
     };
   }, [data]);
 
-  const run = async (kind: "pdf" | "png" | "print") => {
+  const run = async (kind: "pdf" | "png") => {
     setBusy(true);
     setMessage("");
     try {
       const sheet = await renderSheet(data);
-      if (kind === "print") {
-        await printSheet(sheet);
-      } else {
-        const blob = kind === "pdf" ? await toPdf(sheet) : await toBlob(sheet, "image/png");
-        download(blob, fileName(data.receiverName, kind));
-        // Ready for the next parcel. The form offers Undo to bring these back.
-        onNewParcel();
-      }
+      const blob = kind === "pdf" ? await toPdf(sheet) : await toBlob(sheet, "image/png");
+      // Ready for the next parcel once saved. The form offers Undo to bring these back.
+      if (await saveFile(blob, fileName(data.receiverName, kind))) onNewParcel();
     } catch (error) {
       console.error(error);
       setMessage("ලේබලය හදන්න බැරි වුණා. ආයේ උත්සාහ කරන්න.");
@@ -141,9 +136,6 @@ export default function LabelPreview({ data, onChange, onBack, onNewParcel }: La
         </ActionButton>
         <ActionButton outline disabled={busy} onClick={() => run("png")}>
           Photo download
-        </ActionButton>
-        <ActionButton outline disabled={busy} onClick={() => run("print")}>
-          Print
         </ActionButton>
       </div>
 
