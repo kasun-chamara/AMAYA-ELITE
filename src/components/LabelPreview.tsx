@@ -147,9 +147,6 @@ export default function LabelPreview({ data, onChange, onBack, onNewParcel }: La
         </ActionButton>
       </div>
 
-      <p className="mt-2 text-[15px] text-soft">
-        Print කරද්දී A4, landscape, “Actual size” (100%) තෝරන්න. ඊට පස්සේ කඩ ඉර දිගේ කපන්න.
-      </p>
       <TextButton className="mt-1 mb-6" onClick={onNewParcel}>
         New Parcel
       </TextButton>

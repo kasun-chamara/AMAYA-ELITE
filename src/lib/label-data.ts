@@ -4,6 +4,12 @@ export const TONES = {
   teal: { color: "#0c4a41", name: "තද කොළ", swatch: "#0c4a41" },
   blue: { color: "#182f5c", name: "තද නිල්", swatch: "#182f5c" },
   plum: { color: "#54204f", name: "තද දම්", swatch: "#54204f" },
+  pink: { color: "#9d174d", name: "තද රෝස", swatch: "#9d174d" },
+  orange: { color: "#9a3f0a", name: "තද තැඹිලි", swatch: "#9a3f0a" },
+  brown: { color: "#4a2c1a", name: "තද දුඹුරු", swatch: "#4a2c1a" },
+  green: { color: "#1f5c2a", name: "තද පත්‍ර කොළ", swatch: "#1f5c2a" },
+  purple: { color: "#3b1f6e", name: "තද වයලට්", swatch: "#3b1f6e" },
+  slate: { color: "#33414f", name: "තද අළු", swatch: "#33414f" },
   /** Black and white: no filled header, so it uses little ink */
   ink: { color: "#17120f", name: "කළු සුදු, ink අඩු", swatch: "linear-gradient(135deg,#fff 50%,#17120f 50%)" },
 } as const;

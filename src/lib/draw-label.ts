@@ -252,8 +252,9 @@ export function drawLabel(canvas: HTMLCanvasElement, data: LabelData, logo: HTML
     item(`${who}Extra`, 600, 1),
   ];
   const options: BlockOptions = { maxSize: 63 * textScale, family: BODY, middle: false };
-  const sender = { items: details("sender"), box: { x, y: 0, w: senderW, h: columnH } };
-  const receiver = { items: details("receiver"), box: { x: receiverX, y: 0, w: w - senderW - gap, h: columnH } };
+  const shift = 100 * f; // details start a little right of their From / To tag
+  const sender = { items: details("sender"), box: { x: x + shift, y: 0, w: senderW - shift, h: columnH } };
+  const receiver = { items: details("receiver"), box: { x: receiverX + shift, y: 0, w: w - senderW - gap - shift, h: columnH } };
   const columns = [sender, receiver];
 
   // The column that has to shrink the most sets the text size for both
