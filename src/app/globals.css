@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-display: "Abhaya Libre", "Noto Sans Sinhala", serif;
+
+  --color-page: #ffffff;
+  --color-card: #fdfaf2;
+  --color-ink: #1b1614;
+  --color-on-ink: #ffffff;
+  --color-soft: #6b625c;
+  --color-line: #e0d3b4;
+  --color-field: #ffffff;
+  --color-desk: #f4f2ef;
+  --color-error: #b5122b;
+  --color-gold: #b08a3e;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page font-sans text-base text-ink;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Only the finished A4 sheet is printed */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  body > *:not(#print-sheet) {
+    display: none !important;
+  }
+
+  #print-sheet {
+    display: block !important;
+    width: 297mm;
+    height: 209.5mm;
+  }
+}
